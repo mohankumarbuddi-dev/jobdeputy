@@ -353,6 +353,24 @@ export const SCREENS: Screen[] = [
     still: true,
     steps: toTodayFull,
   },
+  // Fork issue #1: approved notification design with sample items in the local test build.
+  // The preview sits below the profile button; View all opens the full screen in the middle.
+  ...[false, true].flatMap((night): Screen[] => [
+    {
+      name: `notifications-preview${night ? '-night' : ''}`,
+      path: '/?demo&notifications-demo',
+      still: true,
+      windowOnly: true,
+      steps: (page) => toNotificationDesign(page, night, false),
+    },
+    {
+      name: `notifications-all${night ? '-night' : ''}`,
+      path: '/?demo&notifications-demo',
+      still: true,
+      windowOnly: true,
+      steps: (page) => toNotificationDesign(page, night, true),
+    },
+  ]),
   {
     name: 'today-upcoming',
     path: '/',
@@ -3568,6 +3586,23 @@ export async function toSignedIn(page: Page) {
   await toJobs(page);
   await openProfile(page);
   await settled(page);
+}
+
+/** The approved local design, reached through the fake account's header bell. */
+async function toNotificationDesign(page: Page, night: boolean, all: boolean) {
+  if (night) {
+    await chooseNight(page);
+    await page.reload();
+    await page.locator('#boot-loader').waitFor({ state: 'detached' });
+  }
+  await page.getByRole('button', { name: 'Sign in', exact: true }).first().click();
+  await page.locator('button[aria-label^="Notifications,"]').click();
+  const preview = page.getByRole('dialog', { name: 'Recent notifications' });
+  await preview.waitFor();
+  if (all) {
+    await preview.getByRole('button', { name: 'View all notifications' }).click();
+    await page.getByRole('dialog', { name: 'Notifications' }).waitFor();
+  }
 }
 
 /** A form's save, said and read again: the page moves no more, for the next click (#597). */
