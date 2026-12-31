@@ -1,6 +1,7 @@
 import { BellIcon } from '@/components/icons.tsx';
 import { useRenderAtDeadline } from '@/components/jobs/latest-crawl.ts';
 import { APPLICATIONS_TAB, SEARCH_TAB, TODAY_PAGE } from '@/components/jobs/tabs.ts';
+import { NotificationDemo } from '@/components/notification-demo.tsx';
 import { dueApplications } from '@/components/today/today-items.ts';
 import {
   DropdownMenu,
@@ -15,6 +16,19 @@ import { useWaitingTailorings } from '@/lib/api/tailorings.ts';
 import { useMenuNavigation } from '@/lib/menu-focus.ts';
 
 const text = copy.appHeader.notifications;
+const demoKey = 'jobdeputy.notifications-design-demo';
+const demoEnabled =
+  import.meta.env.MODE === 'e2e' &&
+  (() => {
+    try {
+      if (new URLSearchParams(globalThis.location?.search ?? '').has('notifications-demo')) {
+        globalThis.sessionStorage?.setItem(demoKey, '1');
+      }
+      return globalThis.sessionStorage?.getItem(demoKey) === '1';
+    } catch {
+      return false;
+    }
+  })();
 
 /**
  * #1204: the header's bell: the résumés to review and the applications to follow up on (Today's own
@@ -22,6 +36,10 @@ const text = copy.appHeader.notifications;
  * goes once what it asks for is done.
  */
 export function Notifications() {
+  return demoEnabled ? <NotificationDemo /> : <LiveNotifications />;
+}
+
+function LiveNotifications() {
   const { go, onCloseAutoFocus } = useMenuNavigation();
   const crawls = useLatestCrawl();
   const crawl = crawls.data ?? null;

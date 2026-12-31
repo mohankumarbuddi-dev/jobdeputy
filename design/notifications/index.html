@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en" data-mode="day">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>Notifications concept · JobDeputy</title>
+    <link rel="icon" href="./jobdeputy-mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <div class="preview-note" role="note">Design preview · Sample data only · Issue #1</div>
+    <header class="app-header">
+      <a class="brand" href="#today" aria-label="JobDeputy, Today">
+        <img src="./jobdeputy-mark.svg" alt="" width="39" height="39" />
+        <span>Job<strong>Deputy</strong></span>
+      </a>
+      <div class="header-search" aria-hidden="true">⌕ <span>Search jobs, a company or a link</span></div>
+      <div class="header-actions">
+        <button id="bell" class="icon-button bell" type="button" aria-haspopup="dialog" aria-controls="notification-panel" aria-label="Notifications">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="24" height="24">
+            <path d="M6.5 10a5.5 5.5 0 0 1 11 0c0 4.5 2 6 2 6h-15s2-1.5 2-6Z" />
+            <path d="M10 19a2.2 2.2 0 0 0 4 0" />
+          </svg>
+          <span id="bell-badge" class="bell-badge" aria-hidden="true"></span>
+        </button>
+        <div class="account"><span class="avatar">AM</span><span class="account-name">Alex Morgan<small>Free access</small></span></div>
+      </div>
+    </header>
+
+    <div class="app-body" id="today">
+      <nav class="side-nav" aria-label="Main">
+        <span class="side-title">Your desk</span>
+        <a class="active" href="#today">Today</a>
+        <a href="#matches">Find jobs</a>
+        <a href="#applications">Applications</a>
+        <a href="#tasks">To-do <span id="task-nav-count" class="nav-count">1</span></a>
+      </nav>
+
+      <main class="main-content">
+        <div class="preview-tools">
+          <span class="preview-tools-label">Preview controls</span>
+          <label>State
+            <select id="demo-state">
+              <option value="full">With updates</option>
+              <option value="empty">Empty</option>
+              <option value="error">Load error</option>
+              <option value="loading">Loading</option>
+            </select>
+          </label>
+          <label class="check"><input id="member" type="checkbox" checked /> Organization member</label>
+          <button id="theme" type="button" class="quiet-button">Night mode</button>
+          <button id="reset" type="button" class="quiet-button">Reset sample</button>
+        </div>
+
+        <section class="intro" aria-labelledby="today-title">
+          <span class="eyebrow">Your desk · Today</span>
+          <h1 id="today-title">Good morning, Alex.</h1>
+          <p>Your deputy has an update for you. Open the bell to see what happened; use To-do for what needs your reply.</p>
+          <button id="open-panel" class="primary-button" type="button">Open notifications <span aria-hidden="true">↗</span></button>
+        </section>
+
+        <div class="card-grid">
+          <section class="card task-card" id="tasks" aria-labelledby="tasks-title" tabindex="-1">
+            <div class="section-top"><span class="eyebrow">What you need to do</span><span id="task-status" class="status-chip">1 open</span></div>
+            <h2 id="tasks-title">To-do</h2>
+            <div id="task-content">
+              <p class="item-title">Confirm interview availability</p>
+              <p class="item-copy">Lumen invited you to interview for Product Designer. Your reply is due today at 5 PM.</p>
+              <button id="confirm-task" class="primary-button" type="button">Confirm availability</button>
+            </div>
+            <p class="card-foot">Reading the notification keeps this task open until you confirm.</p>
+          </section>
+
+          <section class="card" id="matches" aria-labelledby="matches-title" tabindex="-1">
+            <div class="section-top"><span class="eyebrow">What changed</span><span class="status-chip green">New matches</span></div>
+            <h2 id="matches-title">Find jobs</h2>
+            <p class="item-title">12 jobs match your profile</p>
+            <p class="item-copy">A grouped update points to matching jobs instead of twelve separate alerts.</p>
+            <p class="card-foot">The count is sample data in this design preview.</p>
+          </section>
+        </div>
+        <section class="card secondary-card" id="applications" tabindex="-1" aria-labelledby="applications-title">
+          <span class="eyebrow">Your applications</span>
+          <h2 id="applications-title">Application activity</h2>
+          <p class="item-copy">Application updates are private. Shared organization news stays in the Organization view.</p>
+        </section>
+      </main>
+    </div>
+
+    <dialog id="notification-panel" class="notification-panel" aria-labelledby="panel-title" aria-describedby="panel-description">
+      <div class="panel-layout">
+        <div class="panel-head">
+          <div>
+            <span class="eyebrow">Your updates</span>
+            <h2 id="panel-title">Notifications</h2>
+            <p id="panel-description">Know what happened. To-do keeps track of what needs you.</p>
+          </div>
+          <button id="close-panel" class="icon-button close-button" type="button" aria-label="Close notifications">
+            <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 5 19 19M19 5 5 19" /></svg>
+          </button>
+        </div>
+        <div class="panel-controls">
+          <span id="unread-summary" class="unread-summary">0 unread</span>
+          <button id="mark-all" type="button" class="text-button">Mark all as read</button>
+        </div>
+        <div id="tabs" class="tabs" role="tablist" aria-label="Notification audience">
+          <button type="button" role="tab" id="tab-all" aria-controls="notification-results" aria-selected="true" data-tab="all">All</button>
+          <button type="button" role="tab" id="tab-personal" aria-controls="notification-results" aria-selected="false" tabindex="-1" data-tab="personal">For you</button>
+          <button type="button" role="tab" id="tab-organization" aria-controls="notification-results" aria-selected="false" tabindex="-1" data-tab="organization">Organization</button>
+        </div>
+        <div class="filter-row">
+          <label class="check"><input id="unread-only" type="checkbox" /> Unread only</label>
+          <label class="category-label">Type
+            <select id="category">
+              <option value="all">All types</option>
+              <option value="interview">Interviews</option>
+              <option value="applications">Applications</option>
+              <option value="jobs">Job matches</option>
+              <option value="system">System</option>
+            </select>
+          </label>
+        </div>
+        <div id="notification-results" class="results" role="tabpanel" aria-labelledby="tab-all">
+          <div id="notifications-list" class="notifications-list"></div>
+          <div id="panel-state" class="panel-state" hidden></div>
+          <button id="view-all" class="view-all" type="button">View all notifications <span aria-hidden="true">→</span></button>
+        </div>
+        <div class="panel-foot"><span>Sample preview · No account data is loaded</span><button id="panel-theme" type="button" class="text-button">Night mode</button></div>
+      </div>
+    </dialog>
+    <div id="announcement" class="sr-only" role="status" aria-live="polite"></div>
+  </body>
+</html>

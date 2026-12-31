@@ -10,6 +10,8 @@ Tests mirror the source: `apps/<app>/test/<name>.test.ts`, `packages/<pkg>/test/
 
 | To change… | Edit |
 |---|---|
+| Local notification design concept for [fork issue #1](https://github.com/mohankumarbuddi-dev/jobdeputy/issues/1) | `design/notifications/` (`index.html`, `styles.css`, `app.js`, `README.md`, `capture.mjs`, and screenshots); opens directly in a browser, uses sample data only, and is not part of the shipped web app |
+| Local notification design inside the fake app | `apps/web/src/components/notification-demo.tsx` (sample bell, compact preview, and centered View all panel, enabled only in the `e2e` build with `?notifications-demo`), `apps/web/src/components/ui/popover.tsx` (anchored preview), `apps/web/src/components/notifications.tsx` (chooses it), `apps/web/src/copy/en.ts` (preview words) |
 | Where the web app is served, its security headers (CSP), its `/config.json` (sign-in IDs, API address), or the origins it may call | `infra/config/web.ts`, `infra/lib/web-stack.ts` (the US cell writes them to SSM, `webSignInParameter` and `webConnectParameter` in `infra/lib/cell-stack.ts`; the web stack reads them at deploy time; the cell's API and documents bucket answer CORS for the site's origin, `siteOrigin`) |
 | A table, grant, route, queue, Lambda, or alarm | `infra/lib/cell-stack.ts` (constructs in `infra/lib/constructs/`); guard tests in `infra/test/` |
 | An API route's behaviour | `apps/api/src/<feature>.ts` (`route()` switches on `routeKey`); the route must also be added in `cell-stack.ts` |

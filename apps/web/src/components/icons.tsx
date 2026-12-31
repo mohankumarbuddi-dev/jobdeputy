@@ -22,6 +22,25 @@ export function PersonIcon({ className = 'size-5' }: { className?: string }) {
   );
 }
 
+/** An organization: shared announcements in the local notification design preview. */
+export function BuildingIcon({ className = 'size-5' }: { className?: string }) {
+  return (
+    <svg
+      aria-hidden="true"
+      focusable="false"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.75"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={`shrink-0 ${className}`}
+    >
+      <path d="M4 20h16M6 20V5l6-2 6 2v15M9 8h1m4 0h1M9 12h1m4 0h1M10 20v-4h4v4" />
+    </svg>
+  );
+}
+
 /** A sun: Today in the menu. */
 export function SunIcon({ className = 'size-5' }: { className?: string }) {
   return (
